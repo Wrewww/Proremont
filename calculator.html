@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор ремонта - Проремонт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="calculator-body">
+  <div class="circuit-bg" aria-hidden="true"></div>
+
+  <main class="page ready calc-page" id="page">
+    <nav class="nav">
+      <div class="nav-inner container">
+        <a class="logo" href="./index.html" aria-label="На главную">
+          <span class="logo-icon">↯</span>
+          <span>Проремонт</span>
+        </a>
+        <div class="nav-links" aria-label="Навигация">
+          <a href="./index.html#projects">Проекты</a>
+          <a href="./index.html#services">Услуги</a>
+          <a href="#request-modal" data-request-open>Заявка</a>
+        </div>
+        <a href="#request-modal" data-request-open class="nav-button">Оставить заявку</a>
+      </div>
+    </nav>
+
+    <header class="calc-hero container">
+      <div class="eyebrow">Расширенный расчёт · 100 услуг</div>
+      <h1>Калькулятор примерной стоимости ремонта</h1>
+      <p>Добавляйте услуги сколько угодно раз, меняйте количество и получите ориентировочную сумму для заявки. Итог нужен как быстрый черновой расчёт, точная цена зависит от объекта и материалов.</p>
+    </header>
+
+    <section class="container reveal visible" aria-labelledby="calculatorTitle">
+      <div class="section-head">
+        <h2 id="calculatorTitle">Выберите нужные работы</h2>
+        <p>В каталоге 100 позиций по электромонтажу, слаботочным линиям, щиту, освещению, кухонной технике и чистовому монтажу.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div>
+          <div class="calc-toolbar">
+            <input class="calc-search" id="serviceSearch" type="search" placeholder="Поиск услуги в выбранном разделе..." autocomplete="off" />
+          </div>
+          <div class="calc-category-list" id="categoryFilter" aria-label="Разделы услуг"></div>
+
+          <div class="estimate-grid" id="estimateGrid" aria-live="polite"></div>
+        </div>
+
+        <aside class="estimate-panel" aria-label="Ваш предварительный расчёт">
+          <h2>Ваш расчёт</h2>
+          <div class="estimate-list" id="estimateList"></div>
+          <div class="estimate-total">
+            <span>Итого примерно</span>
+            <strong id="estimateTotal">0 ₽</strong>
+          </div>
+          <div class="estimate-actions">
+            <button class="btn btn-secondary" id="clearEstimate" type="button">Очистить</button>
+            <a class="btn btn-primary" href="#request-modal" data-request-open>Перейти к заявке</a>
+          </div>
+          <p class="calc-note">Расчёт не является публичной офертой. После осмотра объекта стоимость может измениться из-за материала стен, длины трасс, доступа к потолку, щиту и фактической схемы электрики.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="container">© 2026 Проремонт · Ульяновск · Калькулятор</footer>
+
+    <div class="request-modal" id="request-modal" aria-hidden="true">
+      <div class="request-modal-backdrop" data-request-close></div>
+      <aside class="request-modal-panel" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+        <button class="request-modal-close" type="button" aria-label="Закрыть заявку" data-request-close>×</button>
+        <h3 id="requestModalTitle">Заявка на работу</h3>
+        <p>Опишите задачу, а мы подскажем, что лучше сделать дальше.</p>
+        <form class="form request-form">
+          <label>Ваше имя
+            <input type="text" placeholder="Алексей" />
+          </label>
+          <label>Телефон
+            <input type="tel" placeholder="+7 (___) ___-__-__" />
+          </label>
+          <label>Что нужно сделать?
+            <textarea placeholder="Например: не работает розетка на кухне, нужно проверить линию"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./calculator.js"></script>
+  <script src="./request-modal.js"></script>
+</body>
+</html>
