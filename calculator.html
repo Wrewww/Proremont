@@ -19,6 +19,11 @@
           <span class="logo-icon">↯</span>
           <span>Проремонт</span>
         </a>
+        <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <div class="nav-links" aria-label="Навигация">
           <a href="./index.html#projects">Проекты</a>
           <a href="./index.html#services">Услуги</a>
@@ -26,6 +31,21 @@
         </div>
         <a href="#request-modal" data-request-open class="nav-button">Оставить заявку</a>
       </div>
+      <div class="mobile-menu-scrim" data-mobile-menu-close></div>
+      <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-head">
+          <span>Меню</span>
+          <button class="mobile-menu-close" type="button" aria-label="Закрыть меню" data-mobile-menu-close>×</button>
+        </div>
+        <div class="mobile-menu-links">
+          <a href="./index.html">Главная</a>
+          <a href="./index.html#projects">Проекты</a>
+          <a href="./index.html#services">Услуги</a>
+          <a href="./calculator.html">Калькулятор</a>
+          <a href="#request-modal" data-request-open>Заявка</a>
+        </div>
+        <a href="#request-modal" class="mobile-menu-cta" data-request-open>Оставить заявку</a>
+      </aside>
     </nav>
 
     <header class="calc-hero container">
@@ -38,6 +58,10 @@
       <div class="section-head">
         <h2 id="calculatorTitle">Выберите нужные работы</h2>
         <p>В каталоге 100 позиций по электромонтажу, слаботочным линиям, щиту, освещению, кухонной технике и чистовому монтажу.</p>
+      </div>
+
+      <div class="calc-usage-note">
+        Выберите услуги в категориях ниже. Количество добавленных услуг можно настроить в самом низу калькулятора — в блоке с примерной суммой.
       </div>
 
       <div class="calc-layout">
@@ -92,5 +116,6 @@
 
   <script src="./calculator.js"></script>
   <script src="./request-modal.js"></script>
+  <script src="./mobile-menu.js"></script>
 </body>
 </html>

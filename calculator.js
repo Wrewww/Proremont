@@ -211,15 +211,43 @@
   }
 
   function renderCategories() {
+    const query = serviceSearch.value.trim().toLowerCase();
+
     categoryFilter.innerHTML = serviceGroups.map(group => {
-      const count = group.items.length;
+      const groupServices = services.filter(service => {
+        if (service.category !== group.category) return false;
+        return !query
+          || service.title.toLowerCase().includes(query)
+          || service.description.toLowerCase().includes(query)
+          || service.category.toLowerCase().includes(query);
+      });
+      const count = groupServices.length;
       const active = group.category === activeCategory ? ' active' : '';
+      const mobileServices = active ? `
+        <div class="mobile-service-list">
+          ${groupServices.length ? groupServices.map(service => `
+            <button class="mobile-service-item" type="button" data-add-service="${service.id}">
+              <span>
+                <strong>${service.title}</strong>
+                <small>${service.description}</small>
+              </span>
+              <b>${formatMoney(service.price)}</b>
+            </button>
+          `).join('') : '<div class="mobile-service-empty">В этом разделе по запросу услуг не найдено.</div>'}
+        </div>
+      ` : '';
 
       return `
-        <button class="calc-category-card${active}" type="button" data-category="${group.category}">
-          <strong>${group.category}</strong>
-          <span>${count} услуг</span>
-        </button>
+        <article class="calc-category-card${active}">
+          <button class="calc-category-toggle" type="button" data-category="${group.category}" aria-expanded="${group.category === activeCategory}">
+            <span>
+              <strong>${group.category}</strong>
+              <em>${count} услуг</em>
+            </span>
+            <i aria-hidden="true">+</i>
+          </button>
+          ${mobileServices}
+        </article>
       `;
     }).join('');
   }
@@ -228,7 +256,7 @@
     const query = serviceSearch.value.trim().toLowerCase();
 
     return services.filter(service => {
-      const inCategory = !activeCategory || service.category === activeCategory;
+      const inCategory = query ? true : (!activeCategory || service.category === activeCategory);
       const inSearch = !query
         || service.title.toLowerCase().includes(query)
         || service.description.toLowerCase().includes(query)
@@ -240,6 +268,8 @@
 
   function renderServices() {
     const filtered = getFilteredServices();
+    const query = serviceSearch.value.trim();
+    document.body.classList.toggle('calculator-search-active', Boolean(query));
 
     if (!filtered.length) {
       estimateGrid.innerHTML = '<div class="estimate-empty">В этом разделе по запросу услуг не найдено.</div>';
@@ -356,6 +386,8 @@
     const addButton = event.target.closest('[data-add-service]');
     if (addButton) {
       addService(addButton.dataset.addService);
+      addButton.classList.add('is-added');
+      window.setTimeout(() => addButton.classList.remove('is-added'), 1100);
       return;
     }
 
@@ -393,12 +425,15 @@
     }, 300);
   });
 
-  serviceSearch.addEventListener('input', renderServices);
+  serviceSearch.addEventListener('input', () => {
+    renderCategories();
+    renderServices();
+  });
   categoryFilter.addEventListener('click', event => {
     const button = event.target.closest('[data-category]');
     if (!button) return;
 
-    activeCategory = button.dataset.category;
+    activeCategory = activeCategory === button.dataset.category ? '' : button.dataset.category;
     serviceSearch.value = '';
     renderCategories();
     renderServices();

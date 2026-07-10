@@ -203,6 +203,7 @@ const leftRail = document.getElementById('leftRail');
   const resetGame = document.getElementById('resetGame');
   const requiredCount = 5;
 
+  if (gameBoard && gameSvg && gameStatus && centerLamp && resetGame && terminals.length && !window.matchMedia('(max-width: 760px)').matches) {
   let active = null;
   let tempPath = null;
   let connections = new Map();
@@ -326,6 +327,8 @@ const leftRail = document.getElementById('leftRail');
     gameStatus.textContent='Проведите первый провод от источника к правильной точке. Всего должно быть 5 верных соединений.';
     clearDrag();
   });
+
+  }
 
   // Electric panel mini-animation
   const electricPanel = document.querySelector('.electric-panel');
