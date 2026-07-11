@@ -23,6 +23,7 @@
       max-width:100%;
       overflow-x:hidden;
       scroll-behavior:smooth;
+      scroll-padding-top:92px;
     }
     body{
       margin:0;
@@ -120,21 +121,25 @@
     }
 
     .page{
+      padding-top:70px;
       opacity:0;
       transform:translateY(12px);
       transition:opacity .45s ease, transform .45s ease;
     }
     .page.ready{
       opacity:1;
-      transform:translateY(0);
+      transform:none;
     }
 
     /* Navbar */
     .nav{
-      position:sticky;
+      position:fixed;
       top:0;
+      left:0;
+      right:0;
       z-index:80;
       padding-top:0;
+      pointer-events:none;
     }
     .nav-inner{
       width:100%;
@@ -150,6 +155,7 @@
       border-bottom:1px solid rgba(200,221,245,.9);
       background:rgba(255,255,255,.86);
       box-shadow:0 12px 32px rgba(116, 86, 22, .08);
+      pointer-events:auto;
     }
     .logo{
       display:flex;
@@ -2111,9 +2117,20 @@
       box-shadow:0 24px 58px rgba(83,62,15,.16);
     }
 
+    .estimate-card.is-added{
+      border-color:#d6a20b;
+      background:linear-gradient(180deg, #fff3bd, #fffdf3 78%);
+      box-shadow:0 24px 58px rgba(214,162,11,.26);
+      animation:estimateCardAdded .28s ease both;
+    }
+
+    .estimate-card.has-qty:not(.is-added){
+      border-color:rgba(214,162,11,.32);
+    }
+
     .estimate-card-top{
-      display:flex;
-      justify-content:space-between;
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) auto;
       gap:16px;
       align-items:flex-start;
     }
@@ -2137,6 +2154,7 @@
     .estimate-category{
       display:inline-flex;
       width:max-content;
+      max-width:100%;
       min-height:28px;
       align-items:center;
       padding:0 10px;
@@ -2146,6 +2164,8 @@
       border:1px solid rgba(171,126,18,.24);
       font-size:12px;
       font-weight:850;
+      white-space:normal;
+      overflow-wrap:anywhere;
     }
 
     .estimate-price{
@@ -2153,6 +2173,7 @@
       font-size:18px;
       font-weight:950;
       white-space:nowrap;
+      justify-self:end;
     }
 
     .estimate-add{
@@ -2173,6 +2194,90 @@
       transform:translateY(-1px);
       box-shadow:0 16px 34px rgba(214,162,11,.30);
     }
+
+    @keyframes estimateCardAdded{
+      0%{
+        transform:translateY(-2px) scale(1.01);
+        background:linear-gradient(180deg, #ffe58a, #fff3bd);
+        box-shadow:0 24px 62px rgba(214,162,11,.34);
+      }
+      46%{
+        transform:translateY(-3px) scale(1.012);
+        background:linear-gradient(180deg, #fff0ad, #fff9df);
+      }
+      100%{
+        transform:none;
+        background:linear-gradient(180deg, #fff3bd, #fffdf3 78%);
+        box-shadow:0 24px 58px rgba(214,162,11,.26);
+      }
+    }
+
+    .service-card-state{
+      display:grid;
+      gap:8px;
+      width:max-content;
+      max-width:100%;
+      padding:10px;
+      border-radius:18px;
+      background:linear-gradient(180deg, #fff5c8, #fff9df);
+      border:1px solid rgba(214,162,11,.28);
+      box-shadow:0 12px 26px rgba(214,162,11,.14);
+    }
+
+    .service-added-status{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      color:#3a2b05;
+      font-size:13px;
+      line-height:1;
+      font-weight:950;
+    }
+
+    .service-added-status span{
+      color:#7c6114;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
+
+    .service-card-qty{
+      display:grid;
+      grid-template-columns:34px minmax(38px, auto) 34px;
+      align-items:center;
+      justify-content:start;
+      gap:8px;
+    }
+
+    .service-card-qty button{
+      width:34px;
+      height:34px;
+      border:0;
+      border-radius:50%;
+      color:#2f260f;
+      background:#fff;
+      box-shadow:inset 0 0 0 1px rgba(171,126,18,.22), 0 8px 18px rgba(83,62,15,.12);
+      font-size:19px;
+      font-weight:950;
+      cursor:pointer;
+      transition:transform .16s ease, background .16s ease;
+    }
+
+    .service-card-qty button:hover{
+      transform:translateY(-1px);
+      background:#fff8dc;
+    }
+
+    .service-card-qty span{
+      min-width:38px;
+      color:#05070a;
+      text-align:center;
+      font-size:22px;
+      font-weight:950;
+      line-height:1;
+    }
+
 
     .estimate-panel{
       position:sticky;
@@ -2504,6 +2609,10 @@
       .nav{
         top:0;
         padding-top:0;
+      }
+      .page,
+      .page.ready{
+        transform:none;
       }
       .nav .container{
         width:min(100% - 16px, 1180px);
@@ -2865,6 +2974,13 @@
         padding:18px;
         border-radius:20px;
       }
+      .estimate-card-top{
+        grid-template-columns:1fr;
+        gap:8px;
+      }
+      .estimate-price{
+        justify-self:start;
+      }
       .estimate-card h3{
         font-size:16px;
       }
@@ -3190,16 +3306,13 @@
         width:100%;
         min-height:48px;
         display:grid;
-        grid-template-columns:minmax(0, 1fr) auto;
-        align-items:center;
-        gap:10px;
-        padding:10px 10px 10px 12px;
+        gap:8px;
+        padding:10px;
         border:1px solid rgba(214,162,11,.20);
         border-radius:13px;
         background:linear-gradient(180deg, #fffef8, #fff7da);
         color:#05070a;
         text-align:left;
-        cursor:pointer;
         box-shadow:0 8px 18px rgba(49,45,33,.06);
       }
 
@@ -3213,13 +3326,19 @@
         box-shadow:0 10px 24px rgba(214,162,11,.22);
       }
 
-      .calculator-body .mobile-service-item.is-added::after{
-        content:"Добавлено";
-        grid-column:1 / -1;
-        justify-self:start;
-        color:#3a2b05;
-        font-size:11px;
-        font-weight:950;
+      .calculator-body .mobile-service-main{
+        width:100%;
+        min-height:42px;
+        display:grid;
+        grid-template-columns:minmax(0, 1fr) auto;
+        align-items:center;
+        gap:10px;
+        padding:0;
+        border:0;
+        background:transparent;
+        color:inherit;
+        text-align:left;
+        cursor:pointer;
       }
 
       .calculator-body .mobile-service-item strong{
@@ -3243,6 +3362,25 @@
         color:#d6a20b;
         font-size:13px;
         font-weight:950;
+      }
+
+      .calculator-body .mobile-service-item .service-card-state{
+        width:100%;
+        padding:8px;
+        border-radius:12px;
+      }
+
+      .calculator-body .mobile-service-item .service-card-qty{
+        grid-template-columns:32px minmax(34px, auto) 32px;
+      }
+
+      .calculator-body .mobile-service-item .service-card-qty button{
+        width:32px;
+        height:32px;
+      }
+
+      .calculator-body .mobile-service-item .service-card-qty span{
+        font-size:20px;
       }
 
       .calculator-body .mobile-service-empty{
@@ -3299,6 +3437,10 @@
         grid-row:1;
         align-self:center;
         font-size:13px;
+        justify-self:end;
+        max-width:92px;
+        overflow:hidden;
+        text-overflow:ellipsis;
       }
 
       .calculator-body.calculator-search-active .estimate-card h3{
@@ -3323,8 +3465,11 @@
         margin-top:2px;
       }
 
-      .calculator-body.calculator-search-active .estimate-add.is-added::after{
-        content:" · Добавлено";
+      .calculator-body.calculator-search-active .service-card-state{
+        grid-column:1 / -1;
+        width:100%;
+        padding:8px;
+        border-radius:12px;
       }
 
       .calculator-body .estimate-panel{
