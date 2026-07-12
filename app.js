@@ -77,6 +77,48 @@ const leftRail = document.getElementById('leftRail');
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 
+  const mobileMotionQuery = window.matchMedia('(max-width: 760px)');
+  const scrollAnimatedCards = Array.from(document.querySelectorAll('.task-card, .service-card'));
+  let scrollCardObserver = null;
+
+  function setupMobileScrollAnimations() {
+    if (!scrollAnimatedCards.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      scrollAnimatedCards.forEach(card => card.classList.add('in-view'));
+      return;
+    }
+
+    if (mobileMotionQuery.matches) {
+      if (scrollCardObserver) return;
+
+      scrollCardObserver = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
+        });
+      }, {
+        threshold:.36,
+        rootMargin:'-8% 0px -18%'
+      });
+
+      scrollAnimatedCards.forEach(card=>scrollCardObserver.observe(card));
+      return;
+    }
+
+    if (scrollCardObserver) {
+      scrollCardObserver.disconnect();
+      scrollCardObserver = null;
+    }
+    scrollAnimatedCards.forEach(card=>card.classList.remove('in-view'));
+  }
+
+  setupMobileScrollAnimations();
+  if (mobileMotionQuery.addEventListener) {
+    mobileMotionQuery.addEventListener('change', setupMobileScrollAnimations);
+  } else if (mobileMotionQuery.addListener) {
+    mobileMotionQuery.addListener(setupMobileScrollAnimations);
+  }
+
   document.querySelectorAll('.faq-q').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       btn.closest('.faq-card').classList.toggle('open');
